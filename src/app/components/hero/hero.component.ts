@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, PLATFORM_ID, inject, signal, ViewChil
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DataService } from '../../services/data.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-hero',
@@ -13,15 +14,21 @@ import { DataService } from '../../services/data.service';
 export class HeroComponent implements OnInit, AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   companyInfo: any;
-  isVideoPlaying = signal(true);
   scrollY = signal(0);
 
-  @ViewChild('heroVideo') videoElement!: ElementRef<HTMLVideoElement>;
   @ViewChild('particleCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
+  youtubeEmbedUrl: SafeResourceUrl;
 
 
 
-  constructor(private dataService: DataService) {}
+  constructor(
+    private dataService: DataService,
+    private sanitizer: DomSanitizer
+  ) {
+    this.youtubeEmbedUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      'https://www.youtube.com/embed/hmvPa0d9_CI?si=h1gbyI-UCxCII5C3&rel=0&modestbranding=1&start=1&autoplay=1&playsinline=1'
+    );
+  }
 
   ngOnInit() {
     this.companyInfo = this.dataService.companyInfo;
@@ -29,7 +36,6 @@ export class HeroComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      this.initVideoObserver();
       this.initParticles();
     }
   }
@@ -105,47 +111,10 @@ export class HeroComponent implements OnInit, AfterViewInit {
   }
 
 
-  private initVideoObserver() {
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    const options = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.2
-    };
-
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const video = this.videoElement.nativeElement;
-        if (entry.isIntersecting) {
-          video.play().catch(err => console.log('Autoplay blocked:', err));
-          this.isVideoPlaying.set(true);
-        } else {
-          video.pause();
-          this.isVideoPlaying.set(false);
-        }
-      });
-    }, options);
-
-    observer.observe(this.videoElement.nativeElement);
-  }
-
-
   scrollTo(event: Event, id: string) {
     event.preventDefault();
     if (isPlatformBrowser(this.platformId)) {
       document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }
-
-  toggleVideo() {
-    const video = this.videoElement.nativeElement;
-    if (this.isVideoPlaying()) {
-      video.pause();
-    } else {
-      video.play();
-    }
-    this.isVideoPlaying.set(!this.isVideoPlaying());
   }
 }

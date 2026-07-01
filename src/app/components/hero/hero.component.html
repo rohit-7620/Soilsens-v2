@@ -107,25 +107,15 @@
   <div class="container-custom">
     <div class="video-outer-border">
       <div class="video-container">
-        <video 
-          #heroVideo
-          class="hero-video" 
-          autoplay 
-          muted 
-          loop 
-          playsinline
-          poster="/images/video-poster.jpg">
-          <source src="/vdo/Soilsens - 5th Aug 2025 - Final.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <!-- Video Controls -->
-        <button class="video-control-btn" (click)="toggleVideo()" [attr.aria-label]="isVideoPlaying() ? 'Pause video' : 'Play video'">
-          @if (isVideoPlaying()) {
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          } @else {
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          }
-        </button>
+        <iframe
+          class="hero-video hero-video-embed"
+          [src]="youtubeEmbedUrl"
+          title="SoilSens homepage video"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
       </div>
     </div>
   </div>

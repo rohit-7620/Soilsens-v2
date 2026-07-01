@@ -290,6 +290,10 @@
   border-radius: 1.5rem;
 }
 
+.shark-tank-video-embed {
+  border: 0;
+}
+
 /* Featured Badge */
 .featured-badge {
   display: inline-flex;

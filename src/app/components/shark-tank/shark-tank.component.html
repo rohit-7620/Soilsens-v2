@@ -17,14 +17,15 @@
     <div class="video-wrapper">
       <div class="video-border-container">
         <div class="video-frame">
-          <video 
-            class="shark-tank-video" 
-            controls 
-            playsinline
-            poster="/images/shark-tank-poster.jpg">
-            <source src="/vdo/videoplayback.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
+          <iframe
+            class="shark-tank-video shark-tank-video-embed"
+            [src]="youtubeEmbedUrl"
+            title="Shark Tank India video"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </div>

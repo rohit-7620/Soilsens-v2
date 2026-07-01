@@ -66,7 +66,7 @@ export class NavbarComponent {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
-    const dropdown = target.closest('.nav-dropdown');
+    const dropdown = target.closest('.nav-dropdown, .mobile-dropdown');
     
     // Close dropdown if clicking outside
     if (!dropdown && (this.isSolutionsDropdownOpen() || this.isProductsDropdownOpen() || this.isCompanyDropdownOpen())) {

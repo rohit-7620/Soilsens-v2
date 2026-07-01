@@ -18,7 +18,8 @@ export class DataService {
     social: {
       facebook: 'https://facebook.com/soilsens',
       twitter: 'https://twitter.com/soilsens',
-      linkedin: 'https://linkedin.com/company/soilsens'
+      linkedin: 'https://linkedin.com/company/soilsens',
+      instagram: 'https://www.instagram.com/proximalsoilsens/'
     }
   });
 
